@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MuhdSec | Cybersecurity Portfolio</title>
+    <style>
+        /* General Setup */
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        
+        /* FEATURE 1: Sticky Navigation Bar */
+        nav {
+            background-color: #1e293b;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #00ff66;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav .logo { font-size: 24px; font-weight: bold; color: #00ff66; }
+        nav .links a {
+            color: #94a3b8;
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        nav .links a:hover { color: #00ff66; }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 10px; }
+        
+        /* FEATURE 2: Real-time Terminal Dashboard */
+        .dashboard {
+            background-color: #020617;
+            border: 1px solid #334155;
+            padding: 15px;
+            border-radius: 6px;
+            max-width: 400px;
+            margin: 20px auto 0 auto;
+            font-family: monospace;
+            color: #00ff66;
+            text-align: left;
+        }
+
+        /* Container & Inputs */
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        
+        /* FEATURE 3: Search Bar System */
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            color: #fff;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            box-sizing: border-box;
+        }
+        .search-box:focus { border-color: #00ff66; outline: none; }
+        
+        /* Cards */
+        .card {
+            background-color: #1e293b;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #00ff66;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-3px); }
+        .card h3 { margin-top: 0; color: #fff; }
+        
+        /* FEATURE 4: Contact/Message Section */
+        .contact-form {
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 40px;
+        }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #94a3b8; }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 10px; background-color: #0f172a; 
+            border: 1px solid #334155; color: white; border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .submit-btn {
+            background-color: #00ff66; color: #0f172a; padding: 12px 20px;
+            border: none; border-radius: 4px; font-weight: bold; cursor: pointer;
+        }
+        .submit-btn:hover { background-color: #00cc52; }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav>
+        <div class="logo">_muhdSec</div>
+        <div class="links">
+            <a href="#logs">Logs</a>
+            <a href="#contact">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero with Live Terminal Status -->
+    <section class="hero">
+        <h1>Welcome to My Cyber Journey</h1>
+        <div class="dashboard">
+            STATUS: ACTIVE<br>
+            OPERATOR: Muhd<br>
+            TIME: <span id="live-clock">00:00:00 UTC</span>
+        </div>
+    </section>
+
+    <!-- Main Workspace -->
+    <div class="container">
+        
+        <!-- Live Search Box Section -->
+        <section id="logs">
+            <h2>My Cybersecurity Log</h2>
+            <input type="text" id="searchBar" class="search-box" placeholder="Type a keyword to filter logs (e.g., Linux, Website)..." onkeyup="filterLogs()">
+            
+            <div class="card log-item">
+                <h3>01. Website Launch</h3>
+                <p>Built and launched my very first HTML/CSS website code to track my progress in coding and IT automation.</p>
+            </div>
+
+            <div class="card log-item">
+                <h3>02. Linux Fundamentals</h3>
+                <p>Currently practicing terminal commands, file permissions, and basic bash scripting inside TryHackMe.</p>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section id="contact" class="contact-form">
+            <h2>Send a Secure Message</h2>
+            <form action="https://formspree.io" method="POST">
+                <div class="form-group">
+                    <label>Your Name / Alias</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Your Email</label>
+                    <input type="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea name="message" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- JavaScript Features Functions -->
+    <script>
+        // Real-Time Clock Function
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = now.toUTCString().slice(17, 25) + ' UTC';
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Interactive Filtering Search Function
+        function filterLogs() {
+            let input = document.getElementById('searchBar').value.toLowerCase();
+            let items = document.getElementsByClassName('log-item');
+            
+            for (let i = 0; i < items.length; i++) {
+                let text = items[i].innerText.toLowerCase();
+                if (text.includes(input)) {
+                    items[i].style.display = "";
+                } else {
+                    items[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
